@@ -1,0 +1,12 @@
+{
+  "name": "pathfinding-visualizer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive A*, Dijkstra, BFS and DFS visualizer in vanilla JavaScript",
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes serve -l 5173 .",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

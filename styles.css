@@ -1,0 +1,53 @@
+:root {
+  --bg: #0b1220;
+  --panel: #111a2e;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --line: #1e293b;
+  --wall: #cbd5e1;
+  --weight: #7c3aed;
+  --visited: #0ea5e9;
+  --path: #facc15;
+  --start: #22c55e;
+  --end: #ef4444;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1rem 1.5rem 2rem; }
+h1 { margin: 0 0 0.75rem; font-size: 1.5rem; }
+.controls { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+button, select { font: inherit; background: var(--panel); color: var(--text); border: 1px solid #334155; border-radius: 8px; padding: 0.45rem 0.8rem; cursor: pointer; }
+button.primary { background: var(--start); color: #052e16; border: none; font-weight: 700; }
+label { color: var(--muted); display: inline-flex; gap: 0.35rem; align-items: center; }
+
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 1rem; padding: 0; margin: 1rem 0; color: var(--muted); font-size: 0.85rem; }
+.legend li { display: inline-flex; align-items: center; gap: 0.4rem; }
+.legend .cell { width: 18px; height: 18px; display: inline-block; border: 1px solid var(--line); }
+
+.board { display: grid; border: 1px solid var(--line); user-select: none; touch-action: none; max-width: 1400px; }
+.cell { aspect-ratio: 1; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--panel); }
+.cell.wall { background: var(--wall); animation: pop 0.2s ease-out; }
+.cell.weight { background: var(--weight); }
+.cell.visited { background: var(--visited); animation: explore 0.6s ease-out; }
+.cell.weight.visited { background: #6d28d9; box-shadow: inset 0 0 0 3px var(--visited); }
+.cell.path { background: var(--path); animation: pop 0.3s ease-out; }
+.cell.start { background: var(--start); }
+.cell.end { background: var(--end); }
+.cell.start, .cell.end { cursor: grab; }
+
+.stats { min-height: 1.5em; color: var(--muted); }
+
+@keyframes explore {
+  from { transform: scale(0.3); background: #6366f1; border-radius: 50%; }
+  to { transform: scale(1); }
+}
+@keyframes pop {
+  from { transform: scale(0.6); }
+  to { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cell { animation: none !important; }
+}

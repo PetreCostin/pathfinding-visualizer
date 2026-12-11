@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pathfinding Visualizer</title>
+    <meta name="description" content="Watch A*, Dijkstra, BFS and DFS find their way through mazes." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧭</text></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Pathfinding Visualizer</h1>
+      <div class="controls">
+        <select id="algorithm" aria-label="Algorithm">
+          <option value="astar">A* search</option>
+          <option value="dijkstra">Dijkstra's algorithm</option>
+          <option value="bfs">Breadth-first search</option>
+          <option value="dfs">Depth-first search</option>
+        </select>
+        <button id="visualize" class="primary">Visualize</button>
+        <button id="maze">Generate maze</button>
+        <button id="weights">Random weights</button>
+        <button id="clear-path">Clear path</button>
+        <button id="clear-board">Clear board</button>
+        <label>Speed <input id="speed" type="range" min="1" max="10" value="7" /></label>
+        <label><input id="mode-weight" type="checkbox" /> Draw weights</label>
+      </div>
+    </header>
+
+    <ul class="legend">
+      <li><span class="cell start"></span> Start (drag)</li>
+      <li><span class="cell end"></span> Target (drag)</li>
+      <li><span class="cell wall"></span> Wall (click/drag)</li>
+      <li><span class="cell weight"></span> Weight, cost 5 (Shift+drag)</li>
+      <li><span class="cell visited"></span> Explored</li>
+      <li><span class="cell path"></span> Path</li>
+    </ul>
+
+    <main>
+      <div id="board" class="board" aria-label="Grid"></div>
+      <p id="stats" class="stats" aria-live="polite"></p>
+    </main>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
